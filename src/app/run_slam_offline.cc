@@ -60,13 +60,13 @@ int main(int argc, char** argv) {
 
         /// lidar 的处理
         .AddPointCloud2Handle(lidar_topic,
-                              [&slam](sensor_msgs::msg::PointCloud2::SharedPtr msg) {
+                              [&slam](sensor_msgs::PointCloud2ConstPtr msg) {
                                   slam.ProcessLidar(msg);
                                   return true;
                               })
         /// livox 的处理
         .AddLivoxCloudHandle("/livox/lidar",
-                             [&slam](livox_ros_driver2::msg::CustomMsg::SharedPtr cloud) {
+                             [&slam](livox_ros_driver::CustomMsgConstPtr cloud) {
                                  slam.ProcessLidar(cloud);
                                  return true;
                              })

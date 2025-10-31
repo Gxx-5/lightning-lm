@@ -8,7 +8,9 @@
 
 #include "common/measure_group.h"
 #include "common/point_def.h"
+#ifdef USE_LIVOX
 #include "livox_ros_driver/CustomMsg.h"
+#endif
 
 namespace lightning {
 
@@ -31,7 +33,9 @@ class PointCloudPreprocess {
     /// processors
     void Process(const sensor_msgs::PointCloud2ConstPtr &msg, PointCloudType::Ptr &pcl_out);
 
+#ifdef USE_LIVOX
     void Process(const livox_ros_driver::CustomMsgConstPtr &cloud, PointCloudType::Ptr &pcl_out);
+#endif
 
     void Set(LidarType lid_type, double bld, int pfilt_num);
 
@@ -44,8 +48,8 @@ class PointCloudPreprocess {
     void SetLidarType(LidarType lt) { lidar_type_ = lt; }
 
    private:
-    void Oust64Handler(const sensor_msgs::msg::PointCloud2 ::SharedPtr &msg);
-    void VelodyneHandler(const sensor_msgs::msg::PointCloud2 ::SharedPtr &msg);
+    void Oust64Handler(const sensor_msgs::PointCloud2ConstPtr &msg);
+    void VelodyneHandler(const sensor_msgs::PointCloud2ConstPtr &msg);
 
     PointCloudType cloud_full_, cloud_out_;
 

@@ -7,7 +7,13 @@ find_package(PCL REQUIRED)
 find_package(yaml-cpp REQUIRED)
 find_package(Pangolin REQUIRED)
 find_package(OpenGL REQUIRED)
-find_package(OpenCV REQUIRED)
+# OpenCV 4 优先，如果没有则尝试 OpenCV 3
+find_package(OpenCV 4 QUIET)
+if(NOT OpenCV_FOUND)
+    find_package(OpenCV 3 REQUIRED)
+endif()
+message(STATUS "OpenCV version: ${OpenCV_VERSION}")
+message(STATUS "OpenCV include dirs: ${OpenCV_INCLUDE_DIRS}")
 
 # glog 和 gflags - 使用 pkg-config 或直接链接
 find_package(PkgConfig)
@@ -52,6 +58,11 @@ include_directories(
         ${Pangolin_INCLUDE_DIRS}
         ${GLEW_INCLUDE_DIRS}
 )
+
+# OpenCV 4 的 include 目录可能需要手动添加
+if(OpenCV_VERSION VERSION_GREATER_EQUAL "4.0")
+    include_directories(/usr/include/opencv4)
+endif()
 
 include_directories(
         ${CMAKE_CURRENT_BINARY_DIR}/thirdparty/livox_ros_driver

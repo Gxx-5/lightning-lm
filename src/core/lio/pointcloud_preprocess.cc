@@ -28,6 +28,7 @@ void PointCloudPreprocess::Process(const sensor_msgs::PointCloud2ConstPtr &msg, 
     *pcl_out = cloud_out_;
 }
 
+#ifdef USE_LIVOX
 void PointCloudPreprocess::Process(const livox_ros_driver::CustomMsgConstPtr &msg,
                                    PointCloudType::Ptr &pcl_out) {
     cloud_out_.clear();
@@ -79,6 +80,7 @@ void PointCloudPreprocess::Process(const livox_ros_driver::CustomMsgConstPtr &ms
     cloud_out_.is_dense = false;
     *pcl_out = cloud_out_;
 }
+#endif  // USE_LIVOX
 
 void PointCloudPreprocess::Oust64Handler(const sensor_msgs::PointCloud2ConstPtr &msg) {
     cloud_out_.clear();

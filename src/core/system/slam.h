@@ -11,7 +11,9 @@
 #include <string>
 
 #include "lightning/SaveMap.h"
-#include "livox_ros_driver/msg/CustomMsg.h"
+#ifdef USE_LIVOX
+#include "livox_ros_driver/CustomMsg.h"
+#endif
 
 #include "common/eigen_types.h"
 #include "common/imu.h"
@@ -69,14 +71,16 @@ class SlamSystem {
 
     /// 处理点云
     void ProcessLidar(const sensor_msgs::PointCloud2ConstPtr& cloud);
+#ifdef USE_LIVOX
     void ProcessLidar(const livox_ros_driver::CustomMsgConstPtr& cloud);
+#endif
 
     /// 实时模式下的spin
     void Spin();
 
    private:
-    /// ros端保存地图的实现
-    bool SaveMap(SaveMapService::Request& request, SaveMapService::Response& response);
+    /// ros端保存地图的实现（服务回调）
+    bool SaveMapService(SaveMapService::Request& request, SaveMapService::Response& response);
 
     Options options_;
     std::atomic_bool running_ = false;
@@ -100,7 +104,9 @@ class SlamSystem {
 
     ros::Subscriber imu_sub_;
     ros::Subscriber cloud_sub_;
+#ifdef USE_LIVOX
     ros::Subscriber livox_sub_;
+#endif
 };
 }  // namespace lightning
 

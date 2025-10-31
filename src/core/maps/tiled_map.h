@@ -5,7 +5,7 @@
 #ifndef LIGHNING_TILED_MAP_H
 #define LIGHNING_TILED_MAP_H
 
-#include <opencv2/core/core.hpp>
+#include <opencv2/core.hpp>
 #include <set>
 #include <map>
 #include <unordered_map>

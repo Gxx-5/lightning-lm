@@ -3,7 +3,7 @@
 
 #include <pcl/filters/voxel_grid.h>
 #include <condition_variable>
-#include <sensor_msgs/msg/point_cloud2.hpp>
+#include <sensor_msgs/PointCloud2.h>
 #include <thread>
 
 #include "common/eigen_types.h"
@@ -15,7 +15,9 @@
 #include "core/lio/imu_processing.hpp"
 #include "pointcloud_preprocess.h"
 
-#include "livox_ros_driver2/msg/custom_msg.hpp"
+#ifdef USE_LIVOX
+#include "livox_ros_driver/CustomMsg.h"
+#endif
 
 namespace lightning {
 
@@ -59,10 +61,12 @@ class LaserMapping {
 
     // callbacks of lidar and imu
     /// 处理ROS2的点云
-    void ProcessPointCloud2(const sensor_msgs::msg::PointCloud2::SharedPtr &msg);
+    void ProcessPointCloud2(const sensor_msgs::PointCloud2ConstPtr &msg);
 
+#ifdef USE_LIVOX
     /// 处理livox的点云
-    void ProcessPointCloud2(const livox_ros_driver2::msg::CustomMsg::SharedPtr &msg);
+    void ProcessPointCloud2(const livox_ros_driver::CustomMsgConstPtr &msg);
+#endif
 
     /// 如果已经做了预处理，也可以直接处理点云
     void ProcessPointCloud2(CloudPtr cloud);

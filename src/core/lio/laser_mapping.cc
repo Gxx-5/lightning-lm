@@ -307,7 +307,7 @@ void LaserMapping::MakeKF() {
     last_kf_ = kf;
 }
 
-void LaserMapping::ProcessPointCloud2(const sensor_msgs::msg::PointCloud2::SharedPtr &msg) {
+void LaserMapping::ProcessPointCloud2(const sensor_msgs::PointCloud2ConstPtr &msg) {
     UL lock(mtx_buffer_);
     Timer::Evaluate(
         [&, this]() {
@@ -331,7 +331,8 @@ void LaserMapping::ProcessPointCloud2(const sensor_msgs::msg::PointCloud2::Share
         "Preprocess (Standard)");
 }
 
-void LaserMapping::ProcessPointCloud2(const livox_ros_driver2::msg::CustomMsg::SharedPtr &msg) {
+#ifdef USE_LIVOX
+void LaserMapping::ProcessPointCloud2(const livox_ros_driver::CustomMsgConstPtr &msg) {
     UL lock(mtx_buffer_);
     Timer::Evaluate(
         [&, this]() {
@@ -354,6 +355,7 @@ void LaserMapping::ProcessPointCloud2(const livox_ros_driver2::msg::CustomMsg::S
         },
         "Preprocess (Standard)");
 }
+#endif  // USE_LIVOX
 
 void LaserMapping::ProcessPointCloud2(CloudPtr cloud) {
     UL lock(mtx_buffer_);

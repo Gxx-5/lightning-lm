@@ -27,6 +27,7 @@ void RosbagIO::Go(int sleep_usec) {
                 }
             }
             
+#ifdef USE_LIVOX
             // 处理 Livox
             if (livox_handles_.count(m.getTopic())) {
                 livox_ros_driver::CustomMsgConstPtr livox = m.instantiate<livox_ros_driver::CustomMsg>();
@@ -34,6 +35,7 @@ void RosbagIO::Go(int sleep_usec) {
                     livox_handles_[m.getTopic()](livox);
                 }
             }
+#endif
             
             // 处理 IMU
             if (imu_handles_.count(m.getTopic())) {
@@ -63,7 +65,7 @@ void RosbagIO::Go(int sleep_usec) {
                 if (odom_msg) {
                     // 转换为内部 Odom 类型
                     OdomPtr odom = std::make_shared<Odom>();
-                    odom->timestamp = ToSec(odom_msg->header.stamp);
+                    odom->timestamp_ = ToSec(odom_msg->header.stamp);
                     odom->pose = SE3(
                         Quatd(odom_msg->pose.pose.orientation.w,
                               odom_msg->pose.pose.orientation.x,

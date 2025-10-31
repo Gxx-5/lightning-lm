@@ -7,6 +7,7 @@
 #define LIGHTNING_MODULE_OPTIONS_H
 
 #include <string>
+#include <csignal>
 
 #include <common/constant.h>
 #include <common/eigen_types.h>

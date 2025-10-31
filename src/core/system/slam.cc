@@ -105,14 +105,16 @@ bool SlamSystem::Init(const std::string& yaml_path) {
                 Timer::Evaluate([&]() { ProcessLidar(cloud); }, "Proc Lidar", true);
             });
 
+#ifdef USE_LIVOX
         livox_sub_ = nh_.subscribe<livox_ros_driver::CustomMsg>(
             livox_topic_, 10, 
             [this](const livox_ros_driver::CustomMsgConstPtr& cloud) {
                 Timer::Evaluate([&]() { ProcessLidar(cloud); }, "Proc Lidar", true);
             });
+#endif
 
         savemap_service_ = nh_.advertiseService("lightning/save_map", 
-            &SlamSystem::SaveMap, this);
+            &SlamSystem::SaveMapService, this);
 
         LOG(INFO) << "online slam node has been created.";
     }
@@ -131,8 +133,8 @@ void SlamSystem::StartSLAM(std::string map_name) {
     running_ = true;
 }
 
-bool SlamSystem::SaveMap(SaveMapService::Request& request,
-                         SaveMapService::Response& response) {
+bool SlamSystem::SaveMapService(SaveMapService::Request& request,
+                                SaveMapService::Response& response) {
     map_name_ = request.map_id;
     std::string save_path = "./data/" + map_name_ + "/";
 
@@ -268,6 +270,7 @@ void SlamSystem::ProcessLidar(const sensor_msgs::PointCloud2ConstPtr& cloud) {
     }
 }
 
+#ifdef USE_LIVOX
 void SlamSystem::ProcessLidar(const livox_ros_driver::CustomMsgConstPtr& cloud) {
     if (running_ == false) {
         return;
@@ -299,6 +302,7 @@ void SlamSystem::ProcessLidar(const livox_ros_driver::CustomMsgConstPtr& cloud) 
         ui_->UpdateKF(cur_kf_);
     }
 }
+#endif  // USE_LIVOX
 
 void SlamSystem::Spin() {
     if (options_.online_mode_) {
