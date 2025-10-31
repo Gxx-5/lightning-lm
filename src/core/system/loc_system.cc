@@ -54,13 +54,11 @@ bool LocSystem::Init(const std::string &yaml_path) {
             Timer::Evaluate([&]() { ProcessLidar(cloud); }, "Proc Lidar", true);
         });
 
-#ifdef USE_LIVOX
-    livox_sub_ = nh_.subscribe<livox_ros_driver::CustomMsg>(
+        livox_sub_ = nh_.subscribe<livox_ros_driver2::CustomMsg>(
         livox_topic_, 10, 
-        [this](const livox_ros_driver::CustomMsgConstPtr& cloud) {
+        [this](const livox_ros_driver2::CustomMsgConstPtr& cloud) {
             Timer::Evaluate([&]() { ProcessLidar(cloud); }, "Proc Lidar", true);
         });
-#endif
 
     if (options_.pub_tf_) {
         tf_broadcaster_ = std::make_shared<tf::TransformBroadcaster>();
@@ -114,13 +112,11 @@ void LocSystem::ProcessLidar(const sensor_msgs::PointCloud2ConstPtr &cloud) {
     }
 }
 
-#ifdef USE_LIVOX
-void LocSystem::ProcessLidar(const livox_ros_driver::CustomMsgConstPtr &cloud) {
+void LocSystem::ProcessLidar(const livox_ros_driver2::CustomMsgConstPtr &cloud) {
     if (loc_started_) {
         loc_->ProcessLivoxLidarMsg(cloud);
     }
 }
-#endif  // USE_LIVOX
 
 void LocSystem::Spin() {
     ros::spin();

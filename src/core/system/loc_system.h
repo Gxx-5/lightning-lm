@@ -10,9 +10,7 @@
 #include <sensor_msgs/Imu.h>
 #include <sensor_msgs/PointCloud2.h>
 
-#ifdef USE_LIVOX
-#include "livox_ros_driver/CustomMsg.h"
-#endif
+#include "livox_ros_driver2/CustomMsg.h"
 
 #include "common/eigen_types.h"
 #include "common/imu.h"
@@ -44,9 +42,7 @@ class LocSystem {
 
     /// 处理点云
     void ProcessLidar(const sensor_msgs::PointCloud2ConstPtr& cloud);
-#ifdef USE_LIVOX
-    void ProcessLidar(const livox_ros_driver::CustomMsgConstPtr& cloud);
-#endif
+    void ProcessLidar(const livox_ros_driver2::CustomMsgConstPtr& cloud);
 
     /// 实时模式下的spin
     void Spin();
@@ -69,11 +65,9 @@ class LocSystem {
 
     ros::Subscriber imu_sub_;
     ros::Subscriber cloud_sub_;
-#ifdef USE_LIVOX
     ros::Subscriber livox_sub_;
-#endif
 };
 
-};  // namespace lightning
+}  // namespace lightning
 
 #endif  // LIGHTNING_LOC_SYSTEM_H

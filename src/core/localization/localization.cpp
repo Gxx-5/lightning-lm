@@ -141,8 +141,7 @@ void Localization::ProcessLidarMsg(const sensor_msgs::PointCloud2ConstPtr cloud)
     }
 }
 
-#ifdef USE_LIVOX
-void Localization::ProcessLivoxLidarMsg(const livox_ros_driver::CustomMsgConstPtr cloud) {
+void Localization::ProcessLivoxLidarMsg(const livox_ros_driver2::CustomMsgConstPtr cloud) {
     UL lock(global_mutex_);
     if (lidar_loc_ == nullptr || lio_ == nullptr || pgo_ == nullptr) {
         return;
@@ -159,7 +158,6 @@ void Localization::ProcessLivoxLidarMsg(const livox_ros_driver::CustomMsgConstPt
         LidarOdomProcCloud(laser_cloud);
     }
 }
-#endif  // USE_LIVOX
 
 void Localization::LidarOdomProcCloud(CloudPtr cloud) {
     if (lio_ == nullptr) {

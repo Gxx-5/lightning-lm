@@ -331,8 +331,7 @@ void LaserMapping::ProcessPointCloud2(const sensor_msgs::PointCloud2ConstPtr &ms
         "Preprocess (Standard)");
 }
 
-#ifdef USE_LIVOX
-void LaserMapping::ProcessPointCloud2(const livox_ros_driver::CustomMsgConstPtr &msg) {
+void LaserMapping::ProcessPointCloud2(const livox_ros_driver2::CustomMsgConstPtr &msg) {
     UL lock(mtx_buffer_);
     Timer::Evaluate(
         [&, this]() {
@@ -355,7 +354,6 @@ void LaserMapping::ProcessPointCloud2(const livox_ros_driver::CustomMsgConstPtr 
         },
         "Preprocess (Standard)");
 }
-#endif  // USE_LIVOX
 
 void LaserMapping::ProcessPointCloud2(CloudPtr cloud) {
     UL lock(mtx_buffer_);

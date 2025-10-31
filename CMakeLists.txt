@@ -8,19 +8,12 @@ if (NOT CMAKE_CXX_STANDARD)
 endif ()
 
 # -------------------------------------------------------------
-# 可选的 Livox 支持（需要单独安装 livox_ros_driver）
-option(USE_LIVOX "Enable Livox LiDAR support" OFF)
-
-# -------------------------------------------------------------
 # 导入第三方库，同时做一些全局编译选项配置
 add_definitions("-DPCL_NO_PRECOMPILE")
 
-if (USE_LIVOX)
-    add_definitions("-DUSE_LIVOX")
-    message(STATUS "Livox support ENABLED")
-else()
-    message(STATUS "Livox support DISABLED (use -DUSE_LIVOX=ON to enable)")
-endif()
+# Livox 支持已启用
+add_definitions("-DUSE_LIVOX")
+message(STATUS "Livox support ENABLED")
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC -fopenmp -fPIC -g")
 set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS} -O2 -fopenmp -fPIC -g -ggdb")
@@ -95,9 +88,10 @@ include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-# Livox 驱动需要单独安装 ROS 1 版本: sudo apt install ros-noetic-livox-ros-driver
-# 或从源码编译: https://github.com/Livox-SDK/livox_ros_driver
-# add_subdirectory(thirdparty/livox_ros_driver)
+# Livox 消息定义
+# if (USE_LIVOX)
+#     add_subdirectory(thirdparty/livox_ros_driver)
+# endif()
 
 add_subdirectory(src)
 

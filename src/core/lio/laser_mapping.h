@@ -15,9 +15,7 @@
 #include "core/lio/imu_processing.hpp"
 #include "pointcloud_preprocess.h"
 
-#ifdef USE_LIVOX
-#include "livox_ros_driver/CustomMsg.h"
-#endif
+#include "livox_ros_driver2/CustomMsg.h"
 
 namespace lightning {
 
@@ -63,10 +61,8 @@ class LaserMapping {
     /// 处理ROS2的点云
     void ProcessPointCloud2(const sensor_msgs::PointCloud2ConstPtr &msg);
 
-#ifdef USE_LIVOX
     /// 处理livox的点云
-    void ProcessPointCloud2(const livox_ros_driver::CustomMsgConstPtr &msg);
-#endif
+    void ProcessPointCloud2(const livox_ros_driver2::CustomMsgConstPtr &msg);
 
     /// 如果已经做了预处理，也可以直接处理点云
     void ProcessPointCloud2(CloudPtr cloud);

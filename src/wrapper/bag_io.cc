@@ -27,15 +27,13 @@ void RosbagIO::Go(int sleep_usec) {
                 }
             }
             
-#ifdef USE_LIVOX
             // 处理 Livox
             if (livox_handles_.count(m.getTopic())) {
-                livox_ros_driver::CustomMsgConstPtr livox = m.instantiate<livox_ros_driver::CustomMsg>();
+                livox_ros_driver2::CustomMsgConstPtr livox = m.instantiate<livox_ros_driver2::CustomMsg>();
                 if (livox) {
                     livox_handles_[m.getTopic()](livox);
                 }
             }
-#endif
             
             // 处理 IMU
             if (imu_handles_.count(m.getTopic())) {

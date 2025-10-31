@@ -64,14 +64,12 @@ int main(int argc, char** argv) {
                                   slam.ProcessLidar(msg);
                                   return true;
                               });
-#ifdef USE_LIVOX
         /// livox 的处理
         rosbag.AddLivoxCloudHandle("/livox/lidar",
-                                   [&slam](livox_ros_driver::CustomMsgConstPtr cloud) {
+                                   [&slam](livox_ros_driver2::CustomMsgConstPtr cloud) {
                                        slam.ProcessLidar(cloud);
                                        return true;
                                    });
-#endif
     rosbag.Go();
 
     slam.SaveMapData("");

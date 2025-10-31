@@ -16,9 +16,7 @@
 #include <sensor_msgs/LaserScan.h>
 #include <sensor_msgs/PointCloud2.h>
 
-#ifdef USE_LIVOX
-#include "livox_ros_driver/CustomMsg.h"
-#endif
+#include "livox_ros_driver2/CustomMsg.h"
 
 #include "common/imu.h"
 #include "common/odom.h"
@@ -44,9 +42,7 @@ class RosbagIO {
     /// 一些方便直接使用的topics, messages
     using Scan2DHandle = std::function<bool(sensor_msgs::LaserScanConstPtr)>;
     using PointCloud2Handle = std::function<bool(sensor_msgs::PointCloud2ConstPtr)>;
-#ifdef USE_LIVOX
-    using LivoxCloud2Handle = std::function<bool(livox_ros_driver::CustomMsgConstPtr)>;
-#endif
+    using LivoxCloud2Handle = std::function<bool(livox_ros_driver2::CustomMsgConstPtr)>;
     using FullPointCloudHandle = std::function<bool(FullCloudPtr)>;
     using ImuHandle = std::function<bool(IMUPtr)>;
     using OdomHandle = std::function<bool(const OdomPtr &)>;
@@ -64,14 +60,12 @@ class RosbagIO {
         return *this;
     }
 
-#ifdef USE_LIVOX
     /// livox 处理
     RosbagIO &AddLivoxCloudHandle(const std::string &topic_name, LivoxCloud2Handle f) {
         livox_handles_[topic_name] = f;
         topics_.push_back(topic_name);
         return *this;
     }
-#endif
 
     /// IMU 处理
     RosbagIO &AddImuHandle(const std::string &topic_name, ImuHandle f) {
@@ -90,9 +84,7 @@ class RosbagIO {
     /// 清除现有的处理函数
     void CleanProcessFunc() {
         cloud2_handles_.clear();
-#ifdef USE_LIVOX
         livox_handles_.clear();
-#endif
         imu_handles_.clear();
         odom_handles_.clear();
         topics_.clear();
@@ -100,9 +92,7 @@ class RosbagIO {
 
    private:
     std::map<std::string, PointCloud2Handle> cloud2_handles_;
-#ifdef USE_LIVOX
     std::map<std::string, LivoxCloud2Handle> livox_handles_;
-#endif
     std::map<std::string, ImuHandle> imu_handles_;
     std::map<std::string, OdomHandle> odom_handles_;
 

@@ -8,9 +8,7 @@
 
 #include "common/measure_group.h"
 #include "common/point_def.h"
-#ifdef USE_LIVOX
-#include "livox_ros_driver/CustomMsg.h"
-#endif
+#include "livox_ros_driver2/CustomMsg.h"
 
 namespace lightning {
 
@@ -33,9 +31,7 @@ class PointCloudPreprocess {
     /// processors
     void Process(const sensor_msgs::PointCloud2ConstPtr &msg, PointCloudType::Ptr &pcl_out);
 
-#ifdef USE_LIVOX
-    void Process(const livox_ros_driver::CustomMsgConstPtr &cloud, PointCloudType::Ptr &pcl_out);
-#endif
+    void Process(const livox_ros_driver2::CustomMsgConstPtr &cloud, PointCloudType::Ptr &pcl_out);
 
     void Set(LidarType lid_type, double bld, int pfilt_num);
 

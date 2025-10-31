@@ -53,9 +53,7 @@ class Localization {
 
     /// 处理lidar消息
     void ProcessLidarMsg(const sensor_msgs::PointCloud2ConstPtr laser_msg);
-#ifdef USE_LIVOX
-    void ProcessLivoxLidarMsg(const livox_ros_driver::CustomMsgConstPtr laser_msg);
-#endif
+    void ProcessLivoxLidarMsg(const livox_ros_driver2::CustomMsgConstPtr laser_msg);
 
     /// 处理IMU消息
     void ProcessIMUMsg(IMUPtr imu);
