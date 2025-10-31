@@ -1,22 +1,31 @@
-find_package(glog REQUIRED)
+# ROS 1 catkin packages - 通过 catkin 自动查找
+# 这些已经在 CMakeLists.txt 的 find_package(catkin ...) 中处理
+
+# 查找非 ROS 的第三方库
 find_package(Eigen3 REQUIRED)
 find_package(PCL REQUIRED)
 find_package(yaml-cpp REQUIRED)
-find_package(glog REQUIRED)
 find_package(Pangolin REQUIRED)
 find_package(OpenGL REQUIRED)
-find_package(pcl_conversions REQUIRED)
-find_package(ament_cmake REQUIRED)
-find_package(rclcpp REQUIRED)
-find_package(std_msgs REQUIRED)
-find_package(geometry_msgs REQUIRED)
-find_package(sensor_msgs REQUIRED)
-find_package(nav_msgs REQUIRED)
-find_package(std_srvs REQUIRED)
 find_package(OpenCV REQUIRED)
-find_package(tf2 REQUIRED)
-find_package(tf2_ros REQUIRED)
-find_package(rosbag2_cpp REQUIRED)
+
+# glog 和 gflags - 使用 pkg-config 或直接链接
+find_package(PkgConfig)
+if(PKG_CONFIG_FOUND)
+    pkg_check_modules(GLOG libglog)
+    pkg_check_modules(GFLAGS gflags)
+endif()
+
+# 如果 pkg-config 没找到，尝试直接查找
+if(NOT GLOG_FOUND)
+    find_library(GLOG_LIBRARIES glog)
+    find_path(GLOG_INCLUDE_DIRS glog/logging.h)
+endif()
+
+if(NOT GFLAGS_FOUND)
+    find_library(GFLAGS_LIBRARIES gflags)
+    find_path(GFLAGS_INCLUDE_DIRS gflags/gflags.h)
+endif()
 
 # OMP
 find_package(OpenMP)
@@ -33,23 +42,19 @@ else ()
 endif ()
 
 include_directories(
+        ${catkin_INCLUDE_DIRS}
         ${OpenCV_INCLUDE_DIRS}
         ${PCL_INCLUDE_DIRS}
         ${EIGEN3_INCLUDE_DIRS}
-        ${OpenCV_INCLUDE_DIRS}
         ${Boost_INCLUDE_DIRS}
         ${GLOG_INCLUDE_DIRS}
+        ${GFLAGS_INCLUDE_DIRS}
         ${Pangolin_INCLUDE_DIRS}
         ${GLEW_INCLUDE_DIRS}
-        ${tf2_INCLUDE_DIRS}
-        ${pcl_conversions_INCLUDR_DIRS}
-        ${rclcpp_INCLUDE_DIRS}
-        ${rosbag2_cpp_INCLUDE_DIRS}
-        ${nav_msgs_INCLUDE_DIRS}
 )
 
 include_directories(
-        ${CMAKE_CURRENT_BINARY_DIR}/thirdparty/livox_ros_driver/rosidl_generator_cpp
+        ${CMAKE_CURRENT_BINARY_DIR}/thirdparty/livox_ros_driver
 )
 
 include_directories(
@@ -57,15 +62,14 @@ include_directories(
         ${PROJECT_SOURCE_DIR}/thirdparty
 )
 
-
 set(third_party_libs
+        ${catkin_LIBRARIES}
         ${PCL_LIBRARIES}
         ${OpenCV_LIBS}
         ${Pangolin_LIBRARIES}
+        ${GLOG_LIBRARIES}
+        ${GFLAGS_LIBRARIES}
         glog gflags
         ${yaml-cpp_LIBRARIES}
-        ${pcl_conversions_LIBRARIES}
         tbb
-        ${rosbag2_cpp_LIBRARIES}
 )
-

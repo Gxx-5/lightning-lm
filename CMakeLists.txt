@@ -84,7 +84,9 @@ include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-add_subdirectory(thirdparty/livox_ros_driver)
+# Livox 驱动需要单独安装 ROS 1 版本: sudo apt install ros-noetic-livox-ros-driver
+# 或从源码编译: https://github.com/Livox-SDK/livox_ros_driver
+# add_subdirectory(thirdparty/livox_ros_driver)
 
 add_subdirectory(src)
 
