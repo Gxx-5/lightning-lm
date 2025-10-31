@@ -21,8 +21,8 @@ int main(int argc, char** argv) {
 
     using namespace lightning;
 
-    /// 需要rclcpp::init
-    rclcpp::init(argc, argv);
+    /// 需要 ros::init
+    ros::init(argc, argv, "lightning_slam_online");
 
     SlamSystem::Options options;
     options.online_mode_ = true;
@@ -38,7 +38,7 @@ int main(int argc, char** argv) {
 
     Timer::PrintAll();
 
-    rclcpp::shutdown();
+    ros::shutdown();
 
     LOG(INFO) << "done";
 
