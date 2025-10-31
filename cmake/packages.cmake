@@ -81,6 +81,6 @@ set(third_party_libs
         ${GLOG_LIBRARIES}
         ${GFLAGS_LIBRARIES}
         glog gflags
-        ${yaml-cpp_LIBRARIES}
+        yaml-cpp
         tbb
 )

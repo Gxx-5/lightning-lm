@@ -64,7 +64,7 @@ class SlamSystem {
     void StartSLAM(std::string map_name);
 
     /// 保存地图，默认保存至./data/地图名/ 下方
-    void SaveMap(const std::string& path = "");
+    void SaveMapData(const std::string& path = "");
 
     /// 处理IMU
     void ProcessIMU(const lightning::IMUPtr& imu);
@@ -79,8 +79,8 @@ class SlamSystem {
     void Spin();
 
    private:
-    /// ros端保存地图的实现（服务回调）
-    bool SaveMapService(SaveMapService::Request& request, SaveMapService::Response& response);
+    /// ros端保存地图的服务回调
+    bool HandleSaveMapRequest(SaveMapService::Request& request, SaveMapService::Response& response);
 
     Options options_;
     std::atomic_bool running_ = false;

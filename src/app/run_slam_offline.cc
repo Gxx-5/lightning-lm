@@ -63,16 +63,18 @@ int main(int argc, char** argv) {
                               [&slam](sensor_msgs::PointCloud2ConstPtr msg) {
                                   slam.ProcessLidar(msg);
                                   return true;
-                              })
+                              });
+#ifdef USE_LIVOX
         /// livox 的处理
-        .AddLivoxCloudHandle("/livox/lidar",
-                             [&slam](livox_ros_driver::CustomMsgConstPtr cloud) {
-                                 slam.ProcessLidar(cloud);
-                                 return true;
-                             })
-        .Go();
+        rosbag.AddLivoxCloudHandle("/livox/lidar",
+                                   [&slam](livox_ros_driver::CustomMsgConstPtr cloud) {
+                                       slam.ProcessLidar(cloud);
+                                       return true;
+                                   });
+#endif
+    rosbag.Go();
 
-    slam.SaveMap("");
+    slam.SaveMapData("");
     Timer::PrintAll();
 
     LOG(INFO) << "done";

@@ -55,14 +55,16 @@ int main(int argc, char** argv) {
                                   loc.ProcessLidarMsg(cloud);
                                   usleep(1000);
                                   return true;
-                              })
-        .AddLivoxCloudHandle("/livox/lidar",
-                             [&loc](livox_ros_driver::CustomMsgConstPtr cloud) {
-                                 loc.ProcessLivoxLidarMsg(cloud);
-                                 usleep(1000);
-                                 return true;
-                             })
-        .Go();
+                              });
+#ifdef USE_LIVOX
+    rosbag.AddLivoxCloudHandle("/livox/lidar",
+                               [&loc](livox_ros_driver::CustomMsgConstPtr cloud) {
+                                   loc.ProcessLivoxLidarMsg(cloud);
+                                   usleep(1000);
+                                   return true;
+                               });
+#endif
+    rosbag.Go();
 
     Timer::PrintAll();
     loc.Finish();

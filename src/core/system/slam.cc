@@ -114,7 +114,7 @@ bool SlamSystem::Init(const std::string& yaml_path) {
 #endif
 
         savemap_service_ = nh_.advertiseService("lightning/save_map", 
-            &SlamSystem::SaveMapService, this);
+            &SlamSystem::HandleSaveMapRequest, this);
 
         LOG(INFO) << "online slam node has been created.";
     }
@@ -133,17 +133,17 @@ void SlamSystem::StartSLAM(std::string map_name) {
     running_ = true;
 }
 
-bool SlamSystem::SaveMapService(SaveMapService::Request& request,
-                                SaveMapService::Response& response) {
+bool SlamSystem::HandleSaveMapRequest(SaveMapService::Request& request,
+                                      SaveMapService::Response& response) {
     map_name_ = request.map_id;
     std::string save_path = "./data/" + map_name_ + "/";
 
-    SaveMap(save_path);
+    SaveMapData(save_path);
     response.response = 0;
     return true;
 }
 
-void SlamSystem::SaveMap(const std::string& path) {
+void SlamSystem::SaveMapData(const std::string& path) {
     std::string save_path = path;
     if (save_path.empty()) {
         save_path = "./data/" + map_name_ + "/";
