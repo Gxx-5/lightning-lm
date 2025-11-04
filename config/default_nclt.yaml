@@ -3,17 +3,17 @@ common:
   dataset: "nclt"
   lidar_topic: "points_raw"
   livox_lidar_topic: "/livox/lidar"
-  imu_topic: "imu_raw"
+  imu_topic: "/livox/imu"
 
 # fasterlio 参数
 fasterlio:
-  lidar_type: 2                # 1 for Livox serials LiDAR, 2 for Velodyne LiDAR, 3 for ouster LiDAR,
-  scan_line: 32
+  lidar_type: 1                # 1 for Livox serials LiDAR, 2 for Velodyne LiDAR, 3 for ouster LiDAR,
+  scan_line: 4                 # Livox Mid-360有4个激光发射单元
   blind: 0.5                # 盲区，小于盲区距离的不会处理
   time_scale: 1e-3             # 兼容不同数据集的时间单位，仅对Velodyne LiDAR(lidar_type=2)生效
 
   skip_lidar_num: 0 # 点云的跳帧情况
-  point_filter_num: 10 # 点云采样参数
+  point_filter_num: 3 # 点云采样参数（Livox点密度大，设置较小）
   max_iteration: 6 # 最大迭代次数
   filter_size_scan: 0.5 # 对scan进行的降采样
   filter_size_map: 0.5

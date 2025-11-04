@@ -24,6 +24,10 @@ int main(int argc, char** argv) {
     FLAGS_stderrthreshold = google::INFO;
 
     google::ParseCommandLineFlags(&argc, &argv, true);
+    
+    // 初始化ROS节点（离线模式也需要ROS环境来读取bag文件）
+    ros::init(argc, argv, "lightning_loc_offline");
+    
     if (FLAGS_input_bag.empty()) {
         LOG(ERROR) << "未指定输入数据";
         return -1;
